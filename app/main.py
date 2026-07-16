@@ -18,6 +18,11 @@ from app.agent.sessions import SessionStore
 from app.api.errors import register_error_handlers
 from app.api.routes import router
 from app.config import Settings, get_settings
+from app.middleware import (
+    ApiKeyAuthMiddleware,
+    RateLimitMiddleware,
+    RequestLoggingMiddleware,
+)
 from app.observability.otel import setup_tracing
 from app.tools import registry
 
@@ -72,6 +77,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.settings = settings
+
+    # Middleware order (outermost first at request time): CORS -> logging ->
+    # auth -> rate limit -> routes. add_middleware prepends, so add in reverse.
+    app.add_middleware(RateLimitMiddleware, settings=settings)
+    app.add_middleware(ApiKeyAuthMiddleware, settings=settings)
+    app.add_middleware(RequestLoggingMiddleware)
 
     if settings.dev_mode:
         app.add_middleware(

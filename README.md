@@ -200,8 +200,9 @@ registration/allowlist/timeouts, and the built-in tools.
 Dark-themed chat UI with streaming responses, collapsible tool-call chips, and
 a resumable session sidebar:
 
-<!-- Add a screenshot: run the app, then drag an image here or commit to docs/ -->
-<!-- ![Chat UI](docs/screenshot-chat.png) -->
+![Chat UI — streaming answers, calculator tool chips, resumable sessions](docs/screenshot-chat.png)
+
+*(Captured against the offline fake model — no API key needed to reproduce.)*
 
 ## Project Structure
 

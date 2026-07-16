@@ -94,6 +94,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     register_error_handlers(app)
     app.include_router(router)
+
+    # Serve the built React app when present (single-container deployment).
+    # Mounted last so API routes take precedence.
+    static_dir = Path(settings.static_dir)
+    if static_dir.is_dir():
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=static_dir, html=True), name="spa")
+        logger.info("Serving frontend from %s", static_dir)
+
     return app
 
 

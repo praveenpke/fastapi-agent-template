@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     otel_enabled: bool = False
     otel_console_export: bool = False
 
+    # Serve the built frontend (web/dist) from FastAPI when the directory
+    # exists — used by the Docker image to ship a single container.
+    static_dir: str = "web/dist"
+
     @property
     def allowed_tools(self) -> set[str] | None:
         names = {t.strip() for t in self.tool_allowlist.split(",") if t.strip()}

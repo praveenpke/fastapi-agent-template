@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+data
+*.sqlite
+.env
+web/node_modules
+web/dist
+*.tsbuildinfo
+tests
+.github
+README.md

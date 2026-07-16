@@ -1,0 +1,19 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Set in a local .env file (compose reads it automatically) or here:
+      # ANTHROPIC_API_KEY: sk-ant-...
+      # API_KEY: change-me            # enables X-API-Key auth (DEV_MODE=false in image)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      API_KEY: ${API_KEY:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - agent-data:/data
+    restart: unless-stopped
+
+volumes:
+  agent-data:
